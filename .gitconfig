@@ -1,11 +1,20 @@
 [user]
-	email = reximkut@gmail.com
-	name = rexim
+        name = serdar
+        email = serdar@cnkamsterdam.com
 [merge]
 	conflictStyle = diff3
+[pull]
+        rebase = true
 [magit]
 	hideCampaign = true
 [alias]
     tree = log --graph --decorate --pretty=oneline --abbrev-commit --all
 [init]
 	defaultBranch = main
+[credential "https://github.com"]
+        helper =
+        helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+

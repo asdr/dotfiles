@@ -11,15 +11,20 @@
 
 ;;; Appearance
 (defun rc/get-default-font ()
-  (cond
-   ((eq system-type 'windows-nt) "Consolas-13")
-   ((eq system-type 'gnu/linux) "Iosevka-20")))
+  (cond ((eq system-type 'windows-nt) "Consolas-13")
+        ((eq system-type 'darwin) "Iosevka-20")
+        ((eq system-type 'gnu/linux) "Iosevka-20")
+        (t "Monospace-14")))
 
 (add-to-list 'default-frame-alist `(font . ,(rc/get-default-font)))
 
-(tool-bar-mode 0)
-(menu-bar-mode 0)
-(scroll-bar-mode 0)
+(when (fboundp 'tool-bar-mode)
+  (tool-bar-mode -1))
+(when (fboundp 'menu-bar-mode)
+  (menu-bar-mode -1))
+(when (fboundp 'scroll-bar-mode)
+  (scroll-bar-mode -1))
+
 (column-number-mode 1)
 (show-paren-mode 1)
 
@@ -166,12 +171,14 @@
 (setq dired-mouse-drag-files t)
 
 ;;; helm
-(rc/require 'helm 'helm-git-grep 'helm-ls-git)
+(rc/require 'helm 'helm-ls-git)
+(require 'helm)
+(require 'helm-grep)
 
 (setq helm-ff-transformer-show-only-basename nil)
 
 (global-set-key (kbd "C-c h t") 'helm-cmd-t)
-(global-set-key (kbd "C-c h g g") 'helm-git-grep)
+(global-set-key (kbd "C-c h g g") 'helm-grep-do-git-grep)
 (global-set-key (kbd "C-c h g l") 'helm-ls-git-ls)
 (global-set-key (kbd "C-c h f") 'helm-find)
 (global-set-key (kbd "C-c h a") 'helm-org-agenda-files-headings)

@@ -1,0 +1,14 @@
+# MANIFEST.macos
+
+.emacs|symlink|
+.emacs.rc|symlink|
+.emacs.snippets|symlink|
+.emacs.local|symlink|
+.emacs.custom.el|symlink|
+.gitconfig|symlink|
+.markut|symlink|
+.nexrc|symlink|
+.sqliterc|symlink|
+.tmux.conf|symlink|
+.vimrc|symlink|
+mpv.conf|symlink|.config/mpv
